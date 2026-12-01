@@ -1,51 +1,30 @@
-# Единая точка входа в проект. Список целей: make help
-# Windows: установите make (choco install make) или выполняйте команды из целей вручную.
 .DEFAULT_GOAL := help
 PYTHON ?= python
 ALGO ?= ppo
 
-.PHONY: help install precommit train evaluate record plot tensorboard lint format test check clean
-
-# ---------- Установка ----------
-install: ## Установить зависимости (pip install -r requirements.txt)
+.PHONY: help install train evaluate record demo plot pipeline tensorboard lint format test check
+install: ## Install CPU dependencies
 	$(PYTHON) -m pip install -r requirements.txt
-
-precommit: ## Установить git-хуки pre-commit
-	pre-commit install
-
-# ---------- Запуск ----------
-train: ## Обучить агента (ALGO=ppo|dqn, конфиг configs/<algo>.yaml)
+train: ## Train ALGO=ppo or ALGO=dqn
 	$(PYTHON) -m lab06.train --config configs/$(ALGO).yaml
-
-evaluate: ## Оценить агента на 20 эпизодах (ALGO=ppo|dqn)
+evaluate: ## Evaluate on 20 held-out seeds
 	$(PYTHON) -m lab06.evaluate --algo $(ALGO)
-
-record: ## Записать видео 5 эпизодов (ALGO=ppo|dqn)
+record: ## Record 5 complete episodes
 	$(PYTHON) -m lab06.record --algo $(ALGO)
-
-plot: ## Построить сравнительный график кривых обучения
+demo: ## Open real-time demo; ALGO=ppo|dqn|random
+	$(PYTHON) -m lab06.demo --algo $(ALGO)
+plot: ## Plot selected runs
 	$(PYTHON) -m lab06.plot
-
-tensorboard: ## Открыть TensorBoard по каталогу runs/
-	tensorboard --logdir runs
-
-# ---------- Проверка ----------
-lint: ## Проверить код линтером ruff
-	ruff check .
-
-format: ## Отформатировать код и применить автоисправления ruff
-	ruff format . && ruff check --fix .
-
-test: ## Запустить тесты pytest
-	pytest
-
-check: lint test ## Линтер + тесты (то же, что CI)
-
-# ---------- Обслуживание ----------
-clean: ## Удалить кеши Python, pytest, ruff и egg-info
-	find . -type d \( -name __pycache__ -o -name .pytest_cache -o -name .ruff_cache -o -name '*.egg-info' \) -prune -exec rm -rf {} +
-
-help: ## Показать список целей
-	@grep -hE '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) \
-	  | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
-
+pipeline: ## Run training, evaluation, plots and video
+	$(PYTHON) -m lab06.pipeline
+tensorboard: ## Inspect original event logs
+	$(PYTHON) -m tensorboard.main --logdir runs
+lint: ## Run Ruff
+	$(PYTHON) -m ruff check .
+format: ## Format sources
+	$(PYTHON) -m ruff format .
+test: ## Run short automated tests
+	$(PYTHON) -m pytest
+check: lint test
+help: ## Show common commands (also work without make on Windows)
+	@echo "make install | train ALGO=ppo | evaluate ALGO=dqn | plot | record | demo | pipeline | check"

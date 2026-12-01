@@ -1,6 +1,8 @@
 """Обучение одного агента: изолированные логи, модель и полный паспорт запуска."""
+
 import argparse
 import csv
+import hashlib
 import importlib.metadata
 import json
 import platform
@@ -46,8 +48,14 @@ class ValidationCallback(BaseCallback):
     def measure(self):
         rewards = episode_rewards(self.model, self.seeds, self.env)
         mean = float(np.mean(rewards))
-        self.history.append({"timesteps": self.num_timesteps, "rewards": rewards,
-                             "mean_reward": mean, "std_reward": float(np.std(rewards))})
+        self.history.append(
+            {
+                "timesteps": self.num_timesteps,
+                "rewards": rewards,
+                "mean_reward": mean,
+                "std_reward": float(np.std(rewards)),
+            }
+        )
         self.logger.record("validation/mean_reward", mean)
         self.logger.record("validation/std_reward", float(np.std(rewards)))
         self.logger.dump(self.num_timesteps)
@@ -62,7 +70,8 @@ class ValidationCallback(BaseCallback):
         self.measure()
 
     def _on_step(self) -> bool:
-        if self.num_timesteps % self.frequency == 0:
+        # Последнюю проверку выполняем после завершающего обновления весов.
+        if self.num_timesteps % self.frequency == 0 and self.num_timesteps < self.model._total_timesteps:
             self.measure()
         return True
 
@@ -71,14 +80,23 @@ class ValidationCallback(BaseCallback):
             self.measure()
 
 
-def train(cfg: dict, run_id: str | None = None, *, runs_dir: Path = RUNS,
-          models_dir: Path = MODELS, results_dir: Path = RESULTS) -> dict:
+def train(
+    cfg: dict,
+    run_id: str | None = None,
+    *,
+    runs_dir: Path = RUNS,
+    models_dir: Path = MODELS,
+    results_dir: Path = RESULTS,
+) -> dict:
     validate_cfg(cfg)
     torch.set_num_threads(cfg.get("torch_threads", 1))
     algo = cfg["algo"]
     run_id = run_id or f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{uuid4().hex[:8]}"
-    if not run_id or Path(run_id).name != run_id or any(c not in "abcdefghijklmnopqrstuvwxyz"
-                                                      "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" for c in run_id):
+    if (
+        not run_id
+        or Path(run_id).name != run_id
+        or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" for c in run_id)
+    ):
         raise ValueError("run-id может содержать только буквы, цифры, '-' и '_'.")
     run_dir, model_dir = runs_dir / algo / run_id, models_dir / algo / run_id
     if run_dir.exists() or model_dir.exists():
@@ -86,42 +104,81 @@ def train(cfg: dict, run_id: str | None = None, *, runs_dir: Path = RUNS,
     run_dir.mkdir(parents=True)
     model_dir.mkdir(parents=True)
     (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
+    (run_dir / "source").mkdir()
+    source_hashes = {}
+    for name in ("common.py", "train.py"):
+        source = Path(__file__).with_name(name)
+        shutil.copyfile(source, run_dir / "source" / name)
+        source_hashes[name] = hashlib.sha256(source.read_bytes()).hexdigest()
     env = make_env(monitor_path=run_dir / "episodes")
-    callback = ValidationCallback(cfg.get("eval_freq", 10000),
-                                  cfg.get("eval_seeds", list(VALIDATION_SEEDS)), run_dir, model_dir)
+    callback = ValidationCallback(
+        cfg.get("eval_freq", 10000), cfg.get("eval_seeds", list(VALIDATION_SEEDS)), run_dir, model_dir
+    )
     try:
-        git_sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
-                                 text=True, check=False).stdout.strip() or None
+        git_sha = (
+            subprocess.run(
+                ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False
+            ).stdout.strip()
+            or None
+        )
         metadata = {
-            "run_id": run_id, "algo": algo, "seed": cfg["seed"], "config": cfg,
-            "nominal_timesteps": cfg["total_timesteps"], "device": "cpu",
+            "run_id": run_id,
+            "algo": algo,
+            "seed": cfg["seed"],
+            "config": cfg,
+            "nominal_timesteps": cfg["total_timesteps"],
+            "device": "cpu",
             "started_utc": datetime.now(timezone.utc).isoformat(),
-            "git_commit": git_sha, "python": platform.python_version(),
+            "git_commit": git_sha,
+            "source_sha256": source_hashes,
+            "python": platform.python_version(),
             "platform": platform.platform(),
-            "versions": {p: importlib.metadata.version(p) for p in (
-                "stable-baselines3", "torch", "gymnasium", "numpy", "tensorboard",
-            )},
+            "versions": {
+                p: importlib.metadata.version(p)
+                for p in (
+                    "stable-baselines3",
+                    "torch",
+                    "gymnasium",
+                    "numpy",
+                    "tensorboard",
+                )
+            },
             "selection": "final checkpoint (no selection using final evaluation seeds)",
         }
         write_json(run_dir / "metadata.json", {**metadata, "status": "running"})
-        model = ALGOS[algo](cfg["policy"], env, seed=cfg["seed"], device="cpu", verbose=0,
-                           tensorboard_log=str(run_dir / "tb"), **cfg["hyperparams"])
+        model = ALGOS[algo](
+            cfg["policy"],
+            env,
+            seed=cfg["seed"],
+            device="cpu",
+            verbose=0,
+            tensorboard_log=str(run_dir / "tb"),
+            **cfg["hyperparams"],
+        )
         started = time.perf_counter()
-        model.learn(total_timesteps=cfg["total_timesteps"], tb_log_name="train", callback=callback,
-                    log_interval=1)
+        model.learn(total_timesteps=cfg["total_timesteps"], tb_log_name="train", callback=callback, log_interval=1)
         seconds = time.perf_counter() - started
         model.save(model_dir / "final.zip")
-        metadata.update(status="complete", actual_timesteps=model.num_timesteps,
-                        training_seconds=seconds, validation_final_mean=callback.history[-1]["mean_reward"],
-                        validation_best_mean=callback.best_mean,
-                        best_validation_timesteps=max(
-                            row["timesteps"] for row in callback.history
-                            if row["mean_reward"] == callback.best_mean
-                        ))
+        metadata.update(
+            status="complete",
+            actual_timesteps=model.num_timesteps,
+            training_seconds=seconds,
+            validation_final_mean=callback.history[-1]["mean_reward"],
+            validation_best_mean=callback.best_mean,
+            best_validation_timesteps=min(
+                row["timesteps"] for row in callback.history if row["mean_reward"] == callback.best_mean
+            ),
+        )
+    except BaseException as exc:
+        write_json(
+            run_dir / "metadata.json",
+            {**locals().get("metadata", {}), "status": "failed", "error": f"{type(exc).__name__}: {exc}"},
+        )
+        raise
     finally:
         env.close()
         callback.env.close()
-        if "model" in locals():
+        if "model" in locals() and hasattr(model, "_logger"):
             model.logger.close()
     # Monitor сброшен и закрыт; сохраняем компактный CSV с фактическим шагом конца эпизода.
     rows, steps = [], 0

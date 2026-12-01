@@ -1,0 +1,71 @@
+{
+  "run_id": "baseline-100k",
+  "algo": "ppo",
+  "seed": 42,
+  "config": {
+    "algo": "ppo",
+    "env": "CartPole-v1",
+    "policy": "MlpPolicy",
+    "seed": 42,
+    "total_timesteps": 100000,
+    "experiment": "baseline-100k",
+    "torch_threads": 1,
+    "eval_freq": 10000,
+    "eval_seeds": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009
+    ],
+    "hyperparams": {
+      "learning_rate": 0.0003,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "gamma": 0.99,
+      "n_epochs": 10,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        }
+      }
+    }
+  },
+  "nominal_timesteps": 100000,
+  "device": "cpu",
+  "started_utc": "2026-12-01T12:22:48.305906+00:00",
+  "git_commit": "78c2b03ff5702d6e445681590404329aa37779e7",
+  "python": "3.12.2",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "versions": {
+    "stable-baselines3": "2.7.0",
+    "torch": "2.8.0+cpu",
+    "gymnasium": "1.2.1",
+    "numpy": "2.2.6",
+    "tensorboard": "2.20.0"
+  },
+  "selection": "final checkpoint (no selection using final evaluation seeds)",
+  "status": "complete",
+  "actual_timesteps": 100352,
+  "training_seconds": 376.0899735999992,
+  "validation_final_mean": 500.0,
+  "validation_best_mean": 500.0,
+  "best_validation_timesteps": 30000
+}

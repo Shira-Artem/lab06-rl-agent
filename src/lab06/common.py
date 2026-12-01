@@ -1,4 +1,5 @@
 """Общие пути, проверка конфигураций и стандартная среда CartPole."""
+
 import inspect
 import json
 import math
@@ -42,10 +43,13 @@ def validate_cfg(cfg: dict) -> dict:
     if cfg["seed"] >= 2**32:
         raise ValueError("seed должен быть меньше 2**32.")
     seeds = cfg.get("eval_seeds", list(VALIDATION_SEEDS))
-    if (not isinstance(seeds, list) or not seeds
-            or any(type(s) is not int or not 0 <= s < 2**32 for s in seeds)
-            or len(set(seeds)) != len(seeds)
-            or set(seeds) & (set(FINAL_SEEDS) | {cfg["seed"]})):
+    if (
+        not isinstance(seeds, list)
+        or not seeds
+        or any(type(s) is not int or not 0 <= s < 2**32 for s in seeds)
+        or len(set(seeds)) != len(seeds)
+        or set(seeds) & (set(FINAL_SEEDS) | {cfg["seed"]})
+    ):
         raise ValueError("eval_seeds: уникальные seed, отличные от обучающего и итоговых.")
     hp = cfg["hyperparams"]
     if not isinstance(hp, dict):
@@ -60,8 +64,15 @@ def validate_cfg(cfg: dict) -> dict:
     for key in ("learning_rate", "max_grad_norm"):
         if key in hp and (not isinstance(hp[key], (int, float)) or hp[key] <= 0):
             raise ValueError(f"{key} должен быть положительным числом.")
-    for key in ("gamma", "gae_lambda", "tau", "exploration_fraction",
-                "exploration_initial_eps", "exploration_final_eps", "clip_range"):
+    for key in (
+        "gamma",
+        "gae_lambda",
+        "tau",
+        "exploration_fraction",
+        "exploration_initial_eps",
+        "exploration_final_eps",
+        "clip_range",
+    ):
         if key in hp and (not isinstance(hp[key], (int, float)) or not 0 <= hp[key] <= 1):
             raise ValueError(f"{key} должен находиться в [0, 1].")
     for key in ("batch_size", "n_steps", "n_epochs", "buffer_size", "train_freq", "target_update_interval"):
@@ -95,7 +106,9 @@ def resolve_model(algo: str, model_path: str | Path | None = None) -> Path:
         raise ValueError(f"Неизвестный алгоритм: {algo}")
     path = Path(model_path) if model_path else MODELS / f"{algo}.zip"
     if not path.is_file():
-        raise FileNotFoundError(f"Модель не найдена: {path}. Обучите агента или распакуйте архив Release в корень проекта.")
+        raise FileNotFoundError(
+            f"Модель не найдена: {path}. Обучите агента или распакуйте архив Release в корень проекта."
+        )
     return path
 
 

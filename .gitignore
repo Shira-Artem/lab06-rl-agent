@@ -29,3 +29,4 @@ results/videos/
 
 install.log
 artifacts/
+*.log

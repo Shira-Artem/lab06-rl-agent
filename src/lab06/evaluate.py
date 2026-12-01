@@ -1,4 +1,5 @@
 """Итоговая оценка на заранее отложенных seed, отдельно от обучения."""
+
 import argparse
 import csv
 import hashlib
@@ -35,10 +36,24 @@ def comparison_table(directory: Path = RESULTS) -> list[dict]:
         path = directory / f"eval_{algo}.json"
         if path.is_file():
             data = json.loads(path.read_text(encoding="utf-8"))
-            rows.append({k: data.get(k) for k in (
-                "algo", "run_id", "actual_timesteps", "training_seconds", "episodes", "mean_reward",
-                "std_reward", "min_reward", "max_reward", "max_reward_episodes", "threshold_reached",
-            )})
+            rows.append(
+                {
+                    k: data.get(k)
+                    for k in (
+                        "algo",
+                        "run_id",
+                        "actual_timesteps",
+                        "training_seconds",
+                        "episodes",
+                        "mean_reward",
+                        "std_reward",
+                        "min_reward",
+                        "max_reward",
+                        "max_reward_episodes",
+                        "threshold_reached",
+                    )
+                }
+            )
     if rows:
         directory.mkdir(parents=True, exist_ok=True)
         with (directory / "comparison.csv").open("w", newline="", encoding="utf-8") as file:
@@ -49,18 +64,21 @@ def comparison_table(directory: Path = RESULTS) -> list[dict]:
     return rows
 
 
-def evaluate(algo: str, model_path: str | Path | None = None, seeds=FINAL_SEEDS,
-             output: Path | None = None) -> dict:
+def evaluate(algo: str, model_path: str | Path | None = None, seeds=FINAL_SEEDS, output: Path | None = None) -> dict:
     path = resolve_model(algo, model_path)
     model = load_model(algo, path)
     seeds = list(seeds)
     metadata_path = path.with_suffix(".json")
     metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.is_file() else {}
     result = {
-        "algo": algo, "env": "CartPole-v1", "deterministic": True,
-        "evaluation_seeds": seeds, "model": path.relative_to(path.parents[1]).as_posix(),
+        "algo": algo,
+        "env": "CartPole-v1",
+        "deterministic": True,
+        "evaluation_seeds": seeds,
+        "model": path.relative_to(path.parents[1]).as_posix(),
         "model_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        "run_id": metadata.get("run_id"), "training_seed": metadata.get("seed"),
+        "run_id": metadata.get("run_id"),
+        "training_seed": metadata.get("seed"),
         "actual_timesteps": int(model.num_timesteps),
         "training_seconds": metadata.get("training_seconds"),
         **compute_metrics(episode_rewards(model, seeds)),
