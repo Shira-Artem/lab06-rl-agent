@@ -1,0 +1,42 @@
+{
+  "algo": "ppo",
+  "model": "C:\\Users\\Shira\\Documents\\ChatGPT\\Игроый ИИ\\lab06-rl-agent\\models\\ppo.zip",
+  "episodes": 5,
+  "seeds": [
+    800000,
+    800001,
+    800002,
+    800003,
+    800004
+  ],
+  "rewards": [
+    500.0,
+    500.0,
+    500.0,
+    500.0,
+    500.0
+  ],
+  "lengths": [
+    500,
+    500,
+    500,
+    500,
+    500
+  ],
+  "videos": [
+    "ppo-episode-0.mp4",
+    "ppo-episode-1.mp4",
+    "ppo-episode-2.mp4",
+    "ppo-episode-3.mp4",
+    "ppo-episode-4.mp4"
+  ],
+  "decoded_frames": [
+    501,
+    501,
+    501,
+    501,
+    501
+  ],
+  "fps": 50,
+  "directory": "videos/ppo/20261201T123025Z-000e1962"
+}

@@ -1,0 +1,42 @@
+{
+  "algo": "dqn",
+  "model": "C:\\Users\\Shira\\Documents\\ChatGPT\\Игроый ИИ\\lab06-rl-agent\\models\\dqn.zip",
+  "episodes": 5,
+  "seeds": [
+    800000,
+    800001,
+    800002,
+    800003,
+    800004
+  ],
+  "rewards": [
+    149.0,
+    150.0,
+    122.0,
+    131.0,
+    121.0
+  ],
+  "lengths": [
+    149,
+    150,
+    122,
+    131,
+    121
+  ],
+  "videos": [
+    "dqn-episode-0.mp4",
+    "dqn-episode-1.mp4",
+    "dqn-episode-2.mp4",
+    "dqn-episode-3.mp4",
+    "dqn-episode-4.mp4"
+  ],
+  "decoded_frames": [
+    150,
+    151,
+    123,
+    132,
+    122
+  ],
+  "fps": 50,
+  "directory": "videos/dqn/20261201T125632Z-6745b069"
+}
