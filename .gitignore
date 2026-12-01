@@ -26,3 +26,6 @@ logs/
 .DS_Store
 models/
 results/videos/
+
+install.log
+artifacts/

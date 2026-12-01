@@ -1,18 +1,16 @@
-# Зависимости проекта. Установка: pip install -r requirements.txt
-# Источник версий — pyproject.toml, при добавлении пакета правьте оба файла.
-gymnasium[classic-control,box2d]>=0.29
-stable-baselines3>=2.3
-torch>=2.2
-tensorboard>=2.16
-pyyaml>=6.0
-matplotlib>=3.8
-pandas>=2.1
-moviepy>=1.0
-
-# Инструменты разработки: тесты, линтер, pre-commit
-pytest>=8
-ruff>=0.5
-pre-commit>=3
-
-# Установка самого проекта в режиме разработки (чтобы работали импорты из src/)
+# Проверенный CPU-стек для Python 3.11/3.12 (без Box2D).
+--extra-index-url https://download.pytorch.org/whl/cpu
+gymnasium[classic-control]==1.2.1
+stable-baselines3==2.7.0
+torch==2.8.0+cpu
+numpy==2.2.6
+tensorboard==2.20.0
+PyYAML==6.0.3
+matplotlib==3.10.7
+pygame==2.6.1
+moviepy==2.2.1
+imageio==2.37.2
+imageio-ffmpeg==0.6.0
+pytest==8.4.2
+ruff==0.14.6
 -e .

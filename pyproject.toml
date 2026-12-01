@@ -1,26 +1,29 @@
 [project]
 name = "lab06-rl"
-version = "0.1.0"
-description = "Учебный проект по дисциплине «Игровой ИИ»"
-requires-python = ">=3.10"
+version = "1.0.0"
+description = "Лабораторная № 6: PPO и DQN в CartPole-v1"
+requires-python = ">=3.11,<3.13"
 dependencies = [
-    "gymnasium[classic-control,box2d]>=0.29",
-    "stable-baselines3>=2.3",
-    "torch>=2.2",
-    "tensorboard>=2.16",
-    "pyyaml>=6.0",
-    "matplotlib>=3.8",
-    "pandas>=2.1",
-    "moviepy>=1.0"
+  "gymnasium[classic-control]==1.2.1",
+  "stable-baselines3==2.7.0",
+  "torch==2.8.0+cpu",
+  "numpy==2.2.6",
+  "tensorboard==2.20.0",
+  "PyYAML==6.0.3",
+  "matplotlib==3.10.7",
+  "pygame==2.6.1",
+  "moviepy==2.2.1",
+  "imageio==2.37.2",
+  "imageio-ffmpeg==0.6.0",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.5", "pre-commit>=3"]
+dev = ["pytest==8.4.2", "ruff==0.14.6"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
-exclude = ["notebooks", ".venv"]
+target-version = "py311"
+exclude = [".venv", "build", "dist"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]

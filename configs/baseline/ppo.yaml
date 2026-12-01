@@ -1,0 +1,24 @@
+algo: ppo
+env: CartPole-v1
+policy: MlpPolicy
+seed: 42
+total_timesteps: 100000
+experiment: baseline-100k
+torch_threads: 1
+eval_freq: 10000
+eval_seeds: [10000, 10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009]
+hyperparams:
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  gamma: 0.99
+  n_epochs: 10
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  policy_kwargs:
+    net_arch:
+      pi: [64, 64]
+      vf: [64, 64]
