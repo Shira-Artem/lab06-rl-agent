@@ -1,10 +1,10 @@
-# Отдельный эксперимент: настройки CartPole из RL Baselines3 Zoo, бюджет 100k.
+# Отдельный эксперимент: меньший learning_rate, чаще target, бюджет 200k.
 algo: dqn
 env: CartPole-v1
 policy: MlpPolicy
 seed: 42
-total_timesteps: 100000
-experiment: tuned-zoo-100k
+total_timesteps: 200000
+experiment: stable-200k
 torch_threads: 1
 eval_freq: 10000
 eval_seeds:
@@ -19,20 +19,20 @@ eval_seeds:
 - 10008
 - 10009
 hyperparams:
-  learning_rate: 0.0023
-  buffer_size: 100000
-  exploration_fraction: 0.16
+  learning_rate: 0.0005
+  buffer_size: 50000
+  exploration_fraction: 0.3
   gamma: 0.99
   batch_size: 64
   learning_starts: 1000
-  train_freq: 256
-  gradient_steps: 128
-  target_update_interval: 10
+  train_freq: 4
+  gradient_steps: 1
+  target_update_interval: 250
   exploration_initial_eps: 1.0
-  exploration_final_eps: 0.04
+  exploration_final_eps: 0.02
   tau: 1.0
   max_grad_norm: 10
   policy_kwargs:
     net_arch:
-    - 256
-    - 256
+    - 64
+    - 64

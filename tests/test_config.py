@@ -5,17 +5,20 @@ import pytest
 from lab06.common import ROOT, load_cfg, validate_cfg
 
 
-@pytest.mark.parametrize("relative", ["ppo.yaml", "dqn.yaml", "baseline/ppo.yaml", "baseline/dqn.yaml"])
+@pytest.mark.parametrize(
+    "relative", [path.relative_to(ROOT / "configs").as_posix() for path in sorted((ROOT / "configs").rglob("*.yaml"))]
+)
 def test_load_project_configs(relative):
     cfg = load_cfg(ROOT / "configs" / relative)
     assert cfg["env"] == "CartPole-v1"
-    assert cfg["seed"] == 42
+    assert 0 <= cfg["seed"] < 2**32
 
 
 @pytest.mark.parametrize(
     ("key", "value"),
     [
         ("algo", "unknown"),
+        ("algo", []),
         ("env", "LunarLander-v3"),
         ("policy", "CnnPolicy"),
         ("total_timesteps", -1),
@@ -45,6 +48,7 @@ def test_invalid_config(key, value):
     [
         ("learning_rate", -0.1),
         ("learning_rate", "bad"),
+        ("learning_rate", True),
         ("gamma", 1.1),
         ("n_steps", 3),
         ("batch_size", 1),

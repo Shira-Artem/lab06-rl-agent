@@ -99,7 +99,8 @@ def train(
     ):
         raise ValueError("run-id может содержать только буквы, цифры, '-' и '_'.")
     run_dir, model_dir = runs_dir / algo / run_id, models_dir / algo / run_id
-    if run_dir.exists() or model_dir.exists():
+    compact_dir = results_dir / "experiments" / algo / run_id
+    if run_dir.exists() or model_dir.exists() or compact_dir.exists():
         raise FileExistsError(f"Запуск {run_id} уже существует; выберите другой --run-id.")
     run_dir.mkdir(parents=True)
     model_dir.mkdir(parents=True)
@@ -195,7 +196,6 @@ def train(
     write_json(model_dir / "final.json", metadata)
     shutil.copyfile(model_dir / "final.zip", models_dir / f"{algo}.zip")
     write_json(models_dir / f"{algo}.json", metadata)
-    compact_dir = results_dir / "experiments" / algo / run_id
     compact_dir.mkdir(parents=True, exist_ok=False)
     for name in ("config.yaml", "metadata.json", "validation.json", "rewards.csv"):
         shutil.copyfile(run_dir / name, compact_dir / name)

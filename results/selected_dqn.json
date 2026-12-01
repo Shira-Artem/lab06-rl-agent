@@ -1,4 +1,4 @@
 {
   "algo": "dqn",
-  "run_id": "baseline-100k"
+  "run_id": "zoo-50k-seed0"
 }

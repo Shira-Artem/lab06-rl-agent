@@ -33,7 +33,12 @@ def validate_cfg(cfg: dict) -> dict:
     allowed = required | {"eval_freq", "eval_seeds", "torch_threads", "experiment"}
     if unknown := cfg.keys() - allowed:
         raise ValueError(f"Неизвестные поля: {sorted(unknown)}")
-    if cfg["algo"] not in ALGOS or cfg["env"] != "CartPole-v1" or cfg["policy"] != "MlpPolicy":
+    if (
+        not isinstance(cfg["algo"], str)
+        or cfg["algo"] not in ALGOS
+        or cfg["env"] != "CartPole-v1"
+        or cfg["policy"] != "MlpPolicy"
+    ):
         raise ValueError("Поддерживаются ppo/dqn, CartPole-v1 и MlpPolicy.")
     for key in ("seed", "total_timesteps", "eval_freq", "torch_threads"):
         value = cfg.get(key, {"eval_freq": 10000, "torch_threads": 1}.get(key))
@@ -62,7 +67,7 @@ def validate_cfg(cfg: dict) -> dict:
         if isinstance(value, (int, float)) and not math.isfinite(value):
             raise ValueError(f"{key}: требуется конечное число.")
     for key in ("learning_rate", "max_grad_norm"):
-        if key in hp and (not isinstance(hp[key], (int, float)) or hp[key] <= 0):
+        if key in hp and (type(hp[key]) not in (int, float) or hp[key] <= 0):
             raise ValueError(f"{key} должен быть положительным числом.")
     for key in (
         "gamma",
@@ -73,7 +78,7 @@ def validate_cfg(cfg: dict) -> dict:
         "exploration_final_eps",
         "clip_range",
     ):
-        if key in hp and (not isinstance(hp[key], (int, float)) or not 0 <= hp[key] <= 1):
+        if key in hp and (type(hp[key]) not in (int, float) or not 0 <= hp[key] <= 1):
             raise ValueError(f"{key} должен находиться в [0, 1].")
     for key in ("batch_size", "n_steps", "n_epochs", "buffer_size", "train_freq", "target_update_interval"):
         if key in hp and (type(hp[key]) is not int or hp[key] <= 0):

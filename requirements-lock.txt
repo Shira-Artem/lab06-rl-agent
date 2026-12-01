@@ -38,7 +38,7 @@ python-dateutil==4.0.0
 python-dotenv==1.2.4
 PyYAML==6.0.3
 ruff==0.14.6
-setuptools==84.2.1
+setuptools==80.9.0
 stable_baselines3==2.7.0
 sympy==1.14.0
 tensorboard==2.20.0

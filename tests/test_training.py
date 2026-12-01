@@ -42,6 +42,20 @@ def test_repeated_run_refused(trained):
         train(metadata["ppo"]["config"], "smoke", runs_dir=root / "runs", models_dir=root / "models")
 
 
+def test_compact_result_collision_refused_before_training(trained, tmp_path):
+    _, metadata = trained
+    (tmp_path / "results/experiments/ppo/existing").mkdir(parents=True)
+    with pytest.raises(FileExistsError):
+        train(
+            metadata["ppo"]["config"],
+            "existing",
+            runs_dir=tmp_path / "runs",
+            models_dir=tmp_path / "models",
+            results_dir=tmp_path / "results",
+        )
+    assert not (tmp_path / "runs").exists()
+
+
 @pytest.mark.parametrize("run_id", ["../outside", "a/b", "bad.id", "space name"])
 def test_invalid_run_id(trained, run_id):
     _, metadata = trained

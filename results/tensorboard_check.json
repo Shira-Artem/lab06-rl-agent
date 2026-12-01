@@ -1,0 +1,15 @@
+{
+  "runs": [
+    "dqn\\baseline-100k\\tb\\train_1",
+    "dqn\\soft-target-100k\\tb\\train_1",
+    "dqn\\stable-200k\\tb\\train_1",
+    "dqn\\tuned-zoo-100k\\tb\\train_1",
+    "dqn\\zoo-50k-seed0\\tb\\train_1",
+    "ppo\\baseline-100k\\tb\\train_1"
+  ],
+  "has_ppo": true,
+  "has_dqn": true,
+  "sample_run": "ppo\\baseline-100k\\tb\\train_1",
+  "ppo_reward_scalar_points": 49,
+  "ppo_last_reward": 500.0
+}

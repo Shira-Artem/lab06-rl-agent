@@ -1,0 +1,72 @@
+{
+  "run_id": "soft-target-100k",
+  "algo": "dqn",
+  "seed": 42,
+  "config": {
+    "algo": "dqn",
+    "env": "CartPole-v1",
+    "policy": "MlpPolicy",
+    "seed": 42,
+    "total_timesteps": 100000,
+    "experiment": "soft-target-100k",
+    "torch_threads": 1,
+    "eval_freq": 10000,
+    "eval_seeds": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009
+    ],
+    "hyperparams": {
+      "learning_rate": 0.0003,
+      "buffer_size": 10000,
+      "exploration_fraction": 0.1,
+      "gamma": 0.99,
+      "batch_size": 128,
+      "learning_starts": 1000,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 4,
+      "exploration_initial_eps": 0.9,
+      "exploration_final_eps": 0.01,
+      "tau": 0.005,
+      "max_grad_norm": 10,
+      "policy_kwargs": {
+        "net_arch": [
+          128,
+          128
+        ]
+      }
+    }
+  },
+  "nominal_timesteps": 100000,
+  "device": "cpu",
+  "started_utc": "2026-12-01T12:39:42.853444+00:00",
+  "git_commit": "59ec6f958a3dc2eb2a1e8ee700fe1cd3ebc4ae26",
+  "source_sha256": {
+    "common.py": "65e61b06d0892da3152429651802b0bb363b9e39f42dd478ba3a9bbcef9297e7",
+    "train.py": "8bc4d728dc608585b47d21f7d540cef094935b9927227348e0d7955bd213c948"
+  },
+  "python": "3.12.2",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "versions": {
+    "stable-baselines3": "2.7.0",
+    "torch": "2.8.0+cpu",
+    "gymnasium": "1.2.1",
+    "numpy": "2.2.6",
+    "tensorboard": "2.20.0"
+  },
+  "selection": "final checkpoint (no selection using final evaluation seeds)",
+  "status": "complete",
+  "actual_timesteps": 100000,
+  "training_seconds": 318.46229649998713,
+  "validation_final_mean": 130.2,
+  "validation_best_mean": 255.3,
+  "best_validation_timesteps": 30000
+}
