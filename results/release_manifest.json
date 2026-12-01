@@ -1,0 +1,17 @@
+{
+  "models.zip": {
+    "files": 25,
+    "bytes": 4810296,
+    "sha256": "27cbdedccdc030a5872310102293a4b6e772db77ec6cef969ca4a4973db88959"
+  },
+  "tensorboard-logs.zip": {
+    "files": 56,
+    "bytes": 1649814,
+    "sha256": "7d0ab4e3f717f65b0e5127293eb7aabb8b9e856541632b0cc45c812aecbda26d"
+  },
+  "videos.zip": {
+    "files": 12,
+    "bytes": 376377,
+    "sha256": "532e4f1b88e2481394221fe090bf60a9c7952825726ba8cb26c4c2d79fb11dcf"
+  }
+}

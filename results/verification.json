@@ -1,0 +1,53 @@
+{
+  "checked_utc": "2026-12-01T12:59:45.475542+00:00",
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "79",
+    "time": "19.517",
+    "timestamp": "2026-12-01T15:56:57.007652+03:00",
+    "hostname": "DESKTOP-R96U0BU"
+  },
+  "ruff_check": "passed",
+  "ruff_format": "passed",
+  "pip_check": "passed",
+  "pipeline_without_retraining": "passed: evaluate both and plot both curves",
+  "tensorboard_http": "passed: scalar tags and PPO reward data served",
+  "video_episodes": {
+    "ppo": 5,
+    "dqn": 5
+  },
+  "decoded_video_frames": {
+    "ppo": [
+      501,
+      501,
+      501,
+      501,
+      501
+    ],
+    "dqn": [
+      150,
+      151,
+      123,
+      132,
+      122
+    ]
+  },
+  "window_demo_rewards": {
+    "ppo": [
+      500
+    ],
+    "dqn": [
+      125
+    ],
+    "random": [
+      14,
+      23,
+      22
+    ]
+  },
+  "markdown_links": "all local targets exist",
+  "release_archives": "ZIP CRC and SHA-256 verified"
+}
