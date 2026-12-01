@@ -1,0 +1,28 @@
+[
+  {
+    "algo": "ppo",
+    "run_id": "baseline-100k",
+    "actual_timesteps": 100352,
+    "training_seconds": 376.0899735999992,
+    "episodes": 20,
+    "mean_reward": 500.0,
+    "std_reward": 0.0,
+    "min_reward": 500.0,
+    "max_reward": 500.0,
+    "max_reward_episodes": 20,
+    "threshold_reached": true
+  },
+  {
+    "algo": "dqn",
+    "run_id": "soft-target-100k",
+    "actual_timesteps": 100000,
+    "training_seconds": 318.46229649998713,
+    "episodes": 20,
+    "mean_reward": 131.65,
+    "std_reward": 15.00758141740367,
+    "min_reward": 107.0,
+    "max_reward": 170.0,
+    "max_reward_episodes": 0,
+    "threshold_reached": false
+  }
+]

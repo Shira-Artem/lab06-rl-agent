@@ -1,0 +1,82 @@
+{
+  "selected_utc": "2026-12-01T12:55:45.795061+00:00",
+  "rule": "highest final-checkpoint mean on validation seeds; ties prefer fewer actual steps",
+  "validation_seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009
+  ],
+  "held_out_seeds_used_for_selection": false,
+  "selected": {
+    "ppo": {
+      "run_id": "baseline-100k",
+      "validation_mean_reward": 500.0,
+      "model_sha256": "7446922ac50e12757e815de33671b6d3d1c328de67fe93aa71cead93116cb4d1",
+      "checkpoint": "final"
+    },
+    "dqn": {
+      "run_id": "soft-target-100k",
+      "validation_mean_reward": 130.2,
+      "model_sha256": "d28a84a0f6c2343e9f7896531bfb2aa90b08a515b1b4fa0955d34f49c3e4b637",
+      "checkpoint": "final"
+    }
+  },
+  "candidates": [
+    {
+      "algo": "dqn",
+      "run_id": "baseline-100k",
+      "validation_mean_reward": 104.7,
+      "actual_timesteps": 100000,
+      "seed": 42
+    },
+    {
+      "algo": "dqn",
+      "run_id": "low-lr-200k",
+      "validation_mean_reward": 78.1,
+      "actual_timesteps": 200000,
+      "seed": 42
+    },
+    {
+      "algo": "dqn",
+      "run_id": "soft-target-100k",
+      "validation_mean_reward": 130.2,
+      "actual_timesteps": 100000,
+      "seed": 42
+    },
+    {
+      "algo": "dqn",
+      "run_id": "stable-200k",
+      "validation_mean_reward": 11.2,
+      "actual_timesteps": 200000,
+      "seed": 42
+    },
+    {
+      "algo": "dqn",
+      "run_id": "tuned-zoo-100k",
+      "validation_mean_reward": 74.8,
+      "actual_timesteps": 100096,
+      "seed": 42
+    },
+    {
+      "algo": "dqn",
+      "run_id": "zoo-50k-seed0",
+      "validation_mean_reward": 16.0,
+      "actual_timesteps": 50176,
+      "seed": 0
+    },
+    {
+      "algo": "ppo",
+      "run_id": "baseline-100k",
+      "validation_mean_reward": 500.0,
+      "actual_timesteps": 100352,
+      "seed": 42
+    }
+  ]
+}

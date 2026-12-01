@@ -1,4 +1,4 @@
 {
   "algo": "dqn",
-  "run_id": "zoo-50k-seed0"
+  "run_id": "soft-target-100k"
 }

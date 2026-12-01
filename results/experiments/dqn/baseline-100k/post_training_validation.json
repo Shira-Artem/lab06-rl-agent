@@ -14,7 +14,7 @@
     10008,
     10009
   ],
-  "model": "models/dqn.zip",
+  "model": "baseline-100k/final.zip",
   "model_sha256": "0282155e773ac73e97c3ee79b1facab4e47470c8bc8b1f2725c48f580cc11d29",
   "run_id": "baseline-100k",
   "training_seed": 42,
